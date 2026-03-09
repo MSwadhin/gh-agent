@@ -199,7 +199,7 @@ GITHUB_OWNER    # Repository owner
 GITHUB_REPO     # Repository name
 ```
 
-### Claude API (Optional)
+### Claude API
 If using Claude for LLM-based drafting:
 ```bash
 export ANTHROPIC_API_KEY="your-key"
@@ -221,51 +221,3 @@ tests/
 agent.py                 # Main entry point
 requirements.txt         # Dependencies
 ```
-
-## Key Design Decisions
-
-1. **Multi-agent over monolithic**: Clarity of responsibilities and easier testing
-2. **CLI over Web UI**: Better demonstrates pattern flow and decision-making
-3. **Mandatory human approval**: Safety-first approach for GitHub operations
-4. **Template-based drafting**: Reliable, predictable output with fallback from LLM
-5. **Real tools only**: No fabricated evidence, all grounded in git/GitHub data
-
-## Limitations and Future Work
-
-- Currently requires GITHUB_TOKEN for creation (can be async request-based)
-- LLM drafting depends on API availability (fallback to templates)
-- Improvement suggestions are templated (could use LLM)
-- No PR branch creation (assumes branch exists)
-
-## Safety Features
-
-✓ No silent operations - all GitHub actions require approval
-✓ Audit trail - all actions logged
-✓ Quality gates - Gatekeeper reflection before human review
-✓ Tool grounding - no fabricated findings
-✓ Clear agent separation - each role has clear scope
-
-## Files and Artifacts
-
-- `.github_agent_log.json` - Audit log of all operations
-- Review analysis documents - Saved locally before GitHub creation
-
-## Contributing
-
-This is an educational reference implementation. For production use, consider:
-- Adding authentication for approval workflow
-- Implementing async approval requests
-- Adding more sophisticated LLM integration
-- Enhanced error handling and recovery
-- Metrics and monitoring
-
-## License
-
-MIT License - See LICENSE file
-
----
-
-**Status**: ✅ All patterns implemented and tested
-**Patterns**: Planning, Tool Use, Reflection, Multi-Agent
-**Approval**: Human-in-the-loop (mandatory)
-**Grounding**: Real git and GitHub tools
